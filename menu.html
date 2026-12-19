@@ -53,19 +53,24 @@
     display: flex;
     align-items: center;
     min-width: 0;
+    transition: transform 0.12s ease;
+  }
+  .select-container:hover {
+    transform: translateY(-1px);
   }
   .select-container .lead {
     position: absolute;
     left: 6px;
     top: 50%;
     transform: translateY(-50%);
+    z-index: 2;
     width: 30px;
     height: 30px;
     display: grid;
     place-items: center;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.15);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
     font-size: 14px;
     line-height: 1;
     pointer-events: none;
@@ -75,6 +80,7 @@
     position: absolute;
     right: 14px;
     top: 50%;
+    z-index: 2;
     width: 7px;
     height: 7px;
     border-right: 2px solid rgba(255, 255, 255, 0.9);
@@ -105,14 +111,13 @@
     cursor: pointer;
     outline: none;
     text-overflow: ellipsis;
-    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
   }
   .mycolor:hover {
     background: rgba(255, 255, 255, 0.22);
     border-color: rgba(255, 255, 255, 0.50);
-    transform: translateY(-1px);
     box-shadow: 0 8px 18px rgba(2, 12, 40, 0.25);
   }
   .mycolor:focus-visible {
@@ -166,7 +171,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .nav-brand .dot { animation: none; }
-    .mycolor, .select-container::after { transition: none; }
+    .select-container, .mycolor, .select-container::after { transition: none; }
   }
 </style>
 
