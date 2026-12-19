@@ -1,0 +1,193 @@
+<!-- menu.html — injected into index2.html (#menu) via fetch/innerHTML -->
+<style>
+  .nav-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 8px;
+    margin-right: 4px;
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .nav-brand .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+    animation: nav-pulse 2s ease-in-out infinite;
+  }
+  @keyframes nav-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
+    50%      { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.05); }
+  }
+  .nav-brand .title { font-size: 15px; }
+  .nav-brand .sub {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.7;
+    display: block;
+    margin-top: -1px;
+  }
+
+  .select-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .select-container .lead {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .select-container::after {
+    content: '';
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid rgba(255, 255, 255, 0.85);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+    transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+    transition: transform 0.2s ease;
+  }
+  .select-container:hover::after {
+    transform: translateY(-40%) rotate(45deg);
+  }
+
+  .mycolor {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 9px 34px 9px 34px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    cursor: pointer;
+    min-width: 160px;
+    outline: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .mycolor:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.45);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+  .mycolor:focus {
+    border-color: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  }
+  /* Native dropdown list — keep it readable on all platforms */
+  .mycolor option {
+    background: #ffffff;
+    color: #1f2937;
+    font-weight: 500;
+    padding: 10px;
+  }
+  .mycolor option.group-head {
+    background: #eef2f7;
+    color: #08579c;
+    font-weight: 700;
+  }
+  .mycolor option[value=""] {
+    color: #9ca3af;
+  }
+
+  @media (max-width: 600px) {
+    .nav-wrap { gap: 8px; }
+    .nav-brand { width: 100%; border-right: none; padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid rgba(255,255,255,0.18); }
+    .mycolor { min-width: 0; flex: 1 1 44%; }
+    .select-container { flex: 1 1 44%; }
+  }
+</style>
+
+<div class="nav-wrap">
+  <div class="nav-brand">
+    <span class="dot"></span>
+    <span>
+      <span class="title">leemgs.mooo.com</span>
+      <span class="sub">Geunsik Lim · Dev Console</span>
+    </span>
+  </div>
+
+  <div class="select-container">
+    <span class="lead">👤</span>
+    <select size="1" class="mycolor" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
+      <option value="menu" selected class="group-head">Me</option>
+      <option value="http://kr.linkedin.com/in/leemgs">About me (LinkedIn)</option>
+      <option value="/open/invain/me/">Davinci</option>
+      <option value="/open/invain/me/movie.html">My movies</option>
+      <option value="/open/trends/">Tech Trends</option>
+      <option value="https://leemgs.github.io/mymemo/">My Memo</option>
+    </select>
+  </div>
+
+  <div class="select-container">
+    <span class="lead">📊</span>
+    <select size="1" class="mycolor" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
+      <option value="menu" selected class="group-head">Monitoring</option>
+      <option value="/open/webalizer_usage/">WebLog: webalizer</option>
+      <option value="/cgi-bin/awstats.pl">WebLog: awstats</option>
+      <option value="/open/phpsysinfo-3.4.4/">Info: phpsysinfo</option>
+      <option value="/open/phpinfo/phpinfo.php">Info: phpinfo()</option>
+      <option value="/munin/">Monitor: Munin</option>
+    </select>
+  </div>
+
+  <div class="select-container">
+    <span class="lead">🛠️</span>
+    <select size="1" class="mycolor" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
+      <option value="menu" selected class="group-head">Work Area</option>
+      <option value="/close/td/index.cgi">Bulletin Board</option>
+      <option value="/open/moniwiki/">MoniWiki</option>
+      <option value="/guacamole/">RemotePC (Guacamole)</option>
+      <option value="https://leemgs.mooo.com:6175">Shellinabox</option>
+      <option value="/open/tinyfilemanager/">TinyFileManager</option>
+      <option value="http://leemgs.mooo.com:2342/">PhotoPrism</option>
+      <option value="http://leemgs.mooo.com:8065/home/channels/town-square">MatterMost</option>
+      <option value="http://leemgs.mooo.com:8082/">Jupyter-notebook</option>
+      <option value="http://leemgs.mooo.com:5000/">ChangeDetection.io</option>
+      <option value="/close/phpmyadmin-5.2.1/">mysql: phpadmin5</option>
+      <option value="/webauth/">Web Auth-System (webauth)</option>
+      <option value="https://leemgs.github.io/conference_kiise/">Conference List (open)</option>
+      <option value="https://leemgs.github.io/conference_field/">Conference List (Samsung)</option>
+      <option value="https://github.com/leemgs/bucket-list">Bucket List</option>
+      <option value="https://github.com/leemgs/stock-alert">Stock Alert</option>
+      <option value="https://github.com/leemgs/webinar">Webinar</option>
+      <option value="https://github.com/leemgs/stock-quant-trader-kis">Stock Quant Trader (KIS)</option>
+    </select>
+  </div>
+
+  <div class="select-container">
+    <span class="lead">⏸️</span>
+    <select size="1" class="mycolor" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
+      <option value="menu" selected class="group-head">Stopped items</option>
+      <option value="http://leemgs.mooo.com:9999/">Stopped: Overleaf</option>
+      <option value="http://leemgs.mooo.com:8000/">Stopped: Tegon (like Jira)</option>
+      <option value="/open/hotcrp-conf2023/">Stopped: hotcrp-conf2023</option>
+      <option value="http://leemgs.mooo.com:8090/">Stopped: Confluence</option>
+      <option value="/roundcube/">Stopped: Webmail (roundcube)</option>
+    </select>
+  </div>
+</div>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08579C">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <title>leemgs.mooo.com — Geunsik Lim's Dev Console</title>
+    <meta name="description" content="Geunsik Lim's Development PC">
+    <meta name="keywords" content="Geunsik Lim">
+    <style>
+        :root {
+            --menu-grad: linear-gradient(120deg, #0a4c8a 0%, #08579C 45%, #1273c4 100%);
+            --page-bg: #eef2f7;
+            --content-bg: #ffffff;
+            --content-border: #dfe6ee;
+            --text-muted: #6b7280;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --menu-grad: linear-gradient(120deg, #0b3a68 0%, #084a86 45%, #0e5ea6 100%);
+                --page-bg: #0f1620;
+                --content-bg: #131b26;
+                --content-border: #22303f;
+                --text-muted: #94a3b8;
+            }
+        }
+
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--page-bg);
+            color: #1f2937;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .menu {
+            background: var(--menu-grad);
+            padding: 14px 20px;
+            box-shadow: 0 4px 18px rgba(8, 87, 156, 0.28);
+            position: relative;
+            z-index: 10;
+        }
+
+        .content {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            padding: 12px;
+            background: var(--page-bg);
+        }
+        .content-inner {
+            height: 100%;
+            width: 100%;
+            border: 1px solid var(--content-border);
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--content-bg);
+            box-shadow: 0 6px 22px rgba(16, 24, 40, 0.08);
+        }
+        .content-inner iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Loading state */
+        .loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 0.4px;
+        }
+        .loader .spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid var(--content-border);
+            border-top-color: #1273c4;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loader.hidden { display: none; }
+
+        @media (max-width: 600px) {
+            .menu { padding: 10px 12px; }
+            .content { padding: 8px; }
+            .content-inner { border-radius: 10px; }
+        }
+    </style>
+    <script>
+        function loadContent(url, target, onDone) {
+            const targetDiv = document.getElementById(target);
+            fetch(url)
+                .then(response => response.text())
+                .then(data => {
+                    targetDiv.innerHTML = data;
+                    if (onDone) onDone();
+                })
+                .catch(error => {
+                    console.error('Error loading content:', error);
+                    if (onDone) onDone(error);
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadContent('menu.html', 'menu');
+            loadContent('body.html', 'content-body', () => {
+                const loader = document.getElementById('content-loader');
+                if (loader) loader.classList.add('hidden');
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="menu" id="menu"></div>
+        <div class="content">
+            <div class="content-inner">
+                <div id="content-body" style="height:100%;"></div>
+                <div class="loader" id="content-loader">
+                    <div class="spinner"></div>
+                    <span>Loading dashboard…</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
