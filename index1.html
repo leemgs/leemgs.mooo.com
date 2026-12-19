@@ -1,75 +1,357 @@
-
+<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Geunsik Lim's Development PC">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <title>To be, or not to be: that is the question.</title>
     <style>
+        :root {
+            color-scheme: light dark;
+            --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            --ink: #0f172a;
+            --ink-soft: #334155;
+            --muted: #64748b;
+            --card-bg: rgba(255, 255, 255, 0.86);
+            --card-border: rgba(255, 255, 255, 0.92);
+            --chip-bg: rgba(241, 245, 249, 0.92);
+            --chip-border: rgba(148, 163, 184, 0.38);
+            --focus-ring: rgba(37, 99, 235, 0.45);
+            --highlight: rgba(251, 146, 60, 0.34);
+            --shadow-card: 0 30px 70px -28px rgba(15, 23, 42, 0.35), 0 14px 30px -18px rgba(37, 99, 235, 0.38);
+            --bg-base: #f4f7fc;
+            --blob-a: #93c5fd;
+            --blob-b: #fdba74;
+            --blob-c: #c7d2fe;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --ink: #f1f5f9;
+                --ink-soft: #cbd5e1;
+                --muted: #94a3b8;
+                --card-bg: rgba(15, 23, 42, 0.74);
+                --card-border: rgba(148, 163, 184, 0.24);
+                --chip-bg: rgba(30, 41, 59, 0.88);
+                --chip-border: rgba(148, 163, 184, 0.30);
+                --focus-ring: rgba(147, 197, 253, 0.60);
+                --highlight: rgba(251, 146, 60, 0.30);
+                --shadow-card: 0 34px 80px -30px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(148, 163, 184, 0.08);
+                --bg-base: #070d1a;
+                --blob-a: #1d4ed8;
+                --blob-b: #9a3412;
+                --blob-c: #4338ca;
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
+            font-family: var(--font-sans);
             margin: 0;
-            padding: 0;
+            padding: 24px 16px;
+            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            color: #333;
+            color: var(--ink);
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(52vmax 52vmax at 12% 8%, rgba(37, 99, 235, 0.22), transparent 62%),
+                radial-gradient(46vmax 46vmax at 90% 12%, rgba(251, 146, 60, 0.26), transparent 60%),
+                radial-gradient(60vmax 60vmax at 50% 110%, rgba(129, 140, 248, 0.20), transparent 62%);
+            background-attachment: fixed;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-image:
+                    radial-gradient(52vmax 52vmax at 12% 8%, rgba(37, 99, 235, 0.30), transparent 62%),
+                    radial-gradient(46vmax 46vmax at 90% 12%, rgba(234, 88, 12, 0.22), transparent 60%),
+                    radial-gradient(60vmax 60vmax at 50% 110%, rgba(99, 102, 241, 0.24), transparent 62%);
+            }
+        }
+
+        /* Soft floating color blobs for a friendly, modern backdrop */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 16s ease-in-out infinite alternate;
+        }
+        body::before {
+            width: 340px;
+            height: 340px;
+            top: -90px;
+            left: -80px;
+            background: var(--blob-a);
+        }
+        body::after {
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            right: -70px;
+            background: var(--blob-b);
+            animation-delay: -8s;
+        }
+        @media (prefers-color-scheme: dark) {
+            body::before, body::after { opacity: 0.35; }
+        }
+        @keyframes float {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to   { transform: translate3d(24px, 18px, 0) scale(1.08); }
         }
 
         .container {
+            position: relative;
+            z-index: 1;
             text-align: center;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
+            background: var(--card-bg);
+            padding: clamp(32px, 7vw, 48px) clamp(24px, 7vw, 52px) clamp(26px, 5vw, 36px);
+            border-radius: 32px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-card);
+            max-width: 460px;
             width: 100%;
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            overflow: hidden;
+            animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #6366f1 45%, #fb923c);
+        }
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to   { opacity: 1; transform: none; }
         }
 
+        .avatar-link {
+            display: inline-flex;
+            padding: 5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #60a5fa, #6366f1 45%, #fb923c);
+            box-shadow: 0 16px 32px -14px rgba(37, 99, 235, 0.60);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .avatar-link:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 22px 38px -14px rgba(37, 99, 235, 0.65);
+        }
+        .avatar-link:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+        .avatar-link:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 4px;
+        }
         .container img {
-            width: 100px;
-            height: auto;
-            margin-bottom: 20px;
+            display: block;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 4px solid #ffffff;
+            object-fit: cover;
         }
 
-        .container font {
-            color: #666;
-            display: block;
-            margin-bottom: 20px;
+        .contact {
+            margin: 22px 0 0;
+            font-size: 15px;
+            line-height: 1.75;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        .gray-text {
+            color: var(--muted);
+        }
+        .email-highlight {
+            color: var(--ink);
+            font-weight: 700;
+            padding: 0 3px;
+            border-radius: 5px;
+            background: linear-gradient(transparent 58%, var(--highlight) 58%);
+            word-break: break-word;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 26px 0 22px;
         }
 
         .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            margin: 10px;
-            font-size: 16px;
-            color: #fff;
-            background-color: #4CAF50;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: #ffffff;
             text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
+            border-radius: 999px;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
         }
-
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4338ca);
+            box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .btn-accent {
+            background: linear-gradient(135deg, #c2410c, #9a3412);
+            box-shadow: 0 12px 24px -10px rgba(194, 65, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
         .btn:hover {
-            background-color: #45a049;
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 18px 30px -12px rgba(37, 99, 235, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .btn-accent:hover {
+            box-shadow: 0 18px 30px -12px rgba(194, 65, 12, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+        .btn:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 3px;
         }
 
-        .gray-text {
-            color: #666;
+        .ip-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            font-size: 13.5px;
+            line-height: 1.4;
+        }
+        .ip-box .pulse {
+            width: 8px;
+            height: 8px;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+            animation: pulse 2s ease-out infinite;
+        }
+        @keyframes pulse {
+            0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.50); }
+            70%  { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .ip-box .gray-text {
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+        #ip-address {
+            color: var(--ink);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.01em;
+        }
+
+        @media (max-width: 420px) {
+            .container {
+                padding: 30px 20px 24px;
+                border-radius: 26px;
+            }
+            .container img {
+                width: 88px;
+                height: 88px;
+            }
+            .actions .btn {
+                flex: 1 1 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before,
+            body::after,
+            .container,
+            .ip-box .pulse {
+                animation: none;
+            }
+            .btn,
+            .avatar-link {
+                transition: none;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="./index2.html">
+        <a class="avatar-link" href="./index2.html">
             <img src="./icon-archive/penguin.png" alt="Penguin Icon">
         </a>
-        <font class="gray-text">
+        <p class="gray-text contact">
             If you have any questions,<br>
-            please contact me (leemgs.at.gmail.com).<br>
-        </font>
+            please contact me (<span class="email-highlight">leemgs.at.gmail.com</span>).
+        </p>
+
+        <!-- Profile and Photo Gallery Links -->
+        <div class="actions">
+            <a href="https://leemgs.github.io" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 20c1.6-4 4.5-6 8-6s6.4 2 8 6"></path>
+                </svg>
+                About Me
+            </a>
+            <a href="https://leemgs.github.io/github-projects/" class="btn btn-accent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M8 7l-5 5 5 5"></path>
+                    <path d="M16 7l5 5-5 5"></path>
+                    <path d="M13.5 4.5l-3 15"></path>
+                </svg>
+                Github Projects
+            </a>
+        </div>
+
+        <div class="ip-box">
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="gray-text">IP address is: <span id="ip-address">Loading...</span></span>
+        </div>
+    </div>
+
     <script>
         // Fetch the server's public IP using a DNS lookup API
         fetch("https://dns.google/resolve?name=leemgs.mooo.com&type=A")
@@ -83,15 +365,5 @@
                 document.getElementById("ip-address").textContent = "Error retrieving IP";
             });
     </script>
-
-        <!-- Profile and Photo Gallery Links -->
-        <a href="https://leemgs.github.io" class="btn">About Me</a>
-        <a href="https://leemgs.github.io/github-projects/" class="btn">Github Projects</a>
-        <br><br>
-        <font class="gray-text">
-         IP address is: <span id="ip-address">Loading...</span>
-        </font>
-    </div>
 </body>
 </html>
-

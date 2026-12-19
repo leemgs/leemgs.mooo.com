@@ -4,103 +4,155 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08579C">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <title>leemgs.mooo.com — Geunsik Lim's Dev Console</title>
+    <meta name="color-scheme" content="light dark">
     <meta name="description" content="Geunsik Lim's Development PC">
     <meta name="keywords" content="Geunsik Lim">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <title>leemgs.mooo.com — Geunsik Lim's Dev Console</title>
     <style>
         :root {
-            --menu-grad: linear-gradient(120deg, #0a4c8a 0%, #08579C 45%, #1273c4 100%);
-            --page-bg: #eef2f7;
+            color-scheme: light dark;
+            --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            --menu-grad: linear-gradient(120deg, #0b2f6b 0%, #1746b8 45%, #2563eb 100%);
+            --page-bg: #eef2f9;
+            --page-glow-1: rgba(37, 99, 235, 0.14);
+            --page-glow-2: rgba(249, 115, 22, 0.13);
             --content-bg: #ffffff;
-            --content-border: #dfe6ee;
-            --text-muted: #6b7280;
+            --content-border: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --spinner-track: #e2e8f0;
+            --spinner-a: #2563eb;
+            --spinner-b: #f59e0b;
+            --shadow-menu: 0 12px 32px -14px rgba(15, 23, 42, 0.45);
+            --shadow-content: 0 24px 60px -30px rgba(15, 23, 42, 0.30), 0 6px 18px -10px rgba(15, 23, 42, 0.12);
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --menu-grad: linear-gradient(120deg, #0b3a68 0%, #084a86 45%, #0e5ea6 100%);
-                --page-bg: #0f1620;
-                --content-bg: #131b26;
-                --content-border: #22303f;
+                --menu-grad: linear-gradient(120deg, #0a1d42 0%, #14357f 45%, #1d4ed8 100%);
+                --page-bg: #070d1a;
+                --page-glow-1: rgba(37, 99, 235, 0.24);
+                --page-glow-2: rgba(249, 115, 22, 0.12);
+                --content-bg: #0e1626;
+                --content-border: #1e2a3d;
+                --text-main: #e2e8f0;
                 --text-muted: #94a3b8;
+                --spinner-track: #1e293b;
+                --shadow-menu: 0 14px 36px -14px rgba(0, 0, 0, 0.70);
+                --shadow-content: 0 28px 70px -32px rgba(0, 0, 0, 0.80), 0 0 0 1px rgba(148, 163, 184, 0.06);
             }
         }
 
         * { box-sizing: border-box; }
-        body, html {
+
+        html, body {
             margin: 0;
             padding: 0;
             height: 100%;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: var(--page-bg);
-            color: #1f2937;
+            font-family: var(--font-sans);
+            background-color: var(--page-bg);
+            background-image:
+                radial-gradient(900px 420px at 0% -10%, var(--page-glow-1), transparent 60%),
+                radial-gradient(760px 420px at 100% 0%, var(--page-glow-2), transparent 55%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
         .container {
             display: flex;
             flex-direction: column;
             height: 100vh;
+            height: 100dvh;
         }
 
         .menu {
             background: var(--menu-grad);
-            padding: 14px 20px;
-            box-shadow: 0 4px 18px rgba(8, 87, 156, 0.28);
-            position: relative;
-            z-index: 10;
+            padding: 12px clamp(12px, 2vw, 22px);
+            box-shadow: var(--shadow-menu);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .menu::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(251, 146, 60, 0.85), rgba(96, 165, 250, 0.85), transparent);
+            opacity: 0.75;
         }
 
         .content {
-            flex-grow: 1;
+            flex: 1 1 auto;
+            min-height: 0;
             position: relative;
             overflow: hidden;
-            padding: 12px;
-            background: var(--page-bg);
+            padding: clamp(10px, 1.5vw, 18px);
+            background: transparent;
         }
         .content-inner {
+            position: relative;
             height: 100%;
             width: 100%;
             border: 1px solid var(--content-border);
-            border-radius: 14px;
+            border-radius: 20px;
             overflow: hidden;
             background: var(--content-bg);
-            box-shadow: 0 6px 22px rgba(16, 24, 40, 0.08);
+            box-shadow: var(--shadow-content);
         }
         .content-inner iframe {
             width: 100%;
             height: 100%;
             border: none;
             display: block;
+            background: #ffffff;
         }
 
         /* Loading state */
         .loader {
             position: absolute;
             inset: 0;
+            z-index: 2;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 16px;
             color: var(--text-muted);
             font-size: 13px;
-            letter-spacing: 0.4px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            background: var(--content-bg);
         }
         .loader .spinner {
-            width: 34px;
-            height: 34px;
-            border: 3px solid var(--content-border);
-            border-top-color: #1273c4;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
+            border: 3px solid var(--spinner-track);
+            border-top-color: var(--spinner-a);
+            border-right-color: var(--spinner-b);
+            box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.06);
             animation: spin 0.8s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
         .loader.hidden { display: none; }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             .menu { padding: 10px 12px; }
             .content { padding: 8px; }
-            .content-inner { border-radius: 10px; }
+            .content-inner { border-radius: 14px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .loader .spinner { animation-duration: 1.8s; }
         }
     </style>
     <script>
@@ -133,7 +185,7 @@
         <div class="content">
             <div class="content-inner">
                 <div id="content-body" style="height:100%;"></div>
-                <div class="loader" id="content-loader">
+                <div class="loader" id="content-loader" role="status" aria-live="polite">
                     <div class="spinner"></div>
                     <span>Loading dashboard…</span>
                 </div>

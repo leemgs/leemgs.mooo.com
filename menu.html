@@ -1,26 +1,31 @@
 <!-- menu.html — injected into index2.html (#menu) via fetch/innerHTML -->
 <style>
   .nav-wrap {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto repeat(4, minmax(0, 1fr));
     align-items: center;
-    gap: 12px;
+    gap: 10px 12px;
+    max-width: 1400px;
+    margin: 0 auto;
   }
+
   .nav-brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding-right: 8px;
-    margin-right: 4px;
-    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    padding-right: 14px;
+    margin-right: 2px;
+    border-right: 1px solid rgba(255, 255, 255, 0.20);
     color: #fff;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: -0.01em;
     white-space: nowrap;
+    min-width: 0;
   }
   .nav-brand .dot {
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
+    flex: 0 0 auto;
     border-radius: 50%;
     background: #4ade80;
     box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
@@ -28,40 +33,52 @@
   }
   @keyframes nav-pulse {
     0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
-    50%      { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.05); }
+    50%      { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0.06); }
   }
-  .nav-brand .title { font-size: 15px; }
+  .nav-brand .title {
+    font-size: 15.5px;
+    letter-spacing: -0.01em;
+  }
   .nav-brand .sub {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
-    opacity: 0.7;
+    opacity: 0.78;
     display: block;
-    margin-top: -1px;
+    margin-top: 1px;
+    letter-spacing: 0.02em;
   }
 
   .select-container {
     position: relative;
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    min-width: 0;
   }
   .select-container .lead {
     position: absolute;
-    left: 12px;
+    left: 6px;
     top: 50%;
     transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
     font-size: 14px;
-    pointer-events: none;
     line-height: 1;
+    pointer-events: none;
   }
   .select-container::after {
     content: '';
     position: absolute;
-    right: 13px;
+    right: 14px;
     top: 50%;
     width: 7px;
     height: 7px;
-    border-right: 2px solid rgba(255, 255, 255, 0.85);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+    border-right: 2px solid rgba(255, 255, 255, 0.9);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.9);
     transform: translateY(-65%) rotate(45deg);
     pointer-events: none;
     transition: transform 0.2s ease;
@@ -74,51 +91,82 @@
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
-    padding: 9px 34px 9px 34px;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 34px 10px 44px;
+    font-family: inherit;
     font-size: 13.5px;
     font-weight: 600;
+    letter-spacing: -0.005em;
     color: #fff;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 12px;
     cursor: pointer;
-    min-width: 160px;
     outline: none;
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    text-overflow: ellipsis;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
   .mycolor:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.50);
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 18px rgba(2, 12, 40, 0.25);
   }
-  .mycolor:focus {
+  .mycolor:focus-visible {
     border-color: #fff;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.55);
   }
   /* Native dropdown list — keep it readable on all platforms */
   .mycolor option {
     background: #ffffff;
-    color: #1f2937;
+    color: #0f172a;
     font-weight: 500;
     padding: 10px;
   }
   .mycolor option.group-head {
-    background: #eef2f7;
-    color: #08579c;
+    background: #eef2ff;
+    color: #1d4ed8;
     font-weight: 700;
   }
   .mycolor option[value=""] {
     color: #9ca3af;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 980px) {
+    .nav-wrap {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .nav-brand {
+      grid-column: 1 / -1;
+      border-right: none;
+      padding-right: 0;
+      padding-bottom: 8px;
+      margin-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+  }
+  @media (max-width: 560px) {
     .nav-wrap { gap: 8px; }
-    .nav-brand { width: 100%; border-right: none; padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid rgba(255,255,255,0.18); }
-    .mycolor { min-width: 0; flex: 1 1 44%; }
-    .select-container { flex: 1 1 44%; }
+    .mycolor {
+      padding: 9px 30px 9px 40px;
+      font-size: 13px;
+      border-radius: 11px;
+    }
+    .select-container .lead {
+      left: 5px;
+      width: 27px;
+      height: 27px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+    .select-container::after { right: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-brand .dot { animation: none; }
+    .mycolor, .select-container::after { transition: none; }
   }
 </style>
 
@@ -132,8 +180,8 @@
   </div>
 
   <div class="select-container">
-    <span class="lead">👤</span>
-    <select size="1" class="mycolor" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
+    <span class="lead" aria-hidden="true">👤</span>
+    <select size="1" class="mycolor" aria-label="Me" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
       <option value="menu" selected class="group-head">Me</option>
       <option value="http://kr.linkedin.com/in/leemgs">About me (LinkedIn)</option>
       <option value="/open/invain/me/">Davinci</option>
@@ -144,8 +192,8 @@
   </div>
 
   <div class="select-container">
-    <span class="lead">📊</span>
-    <select size="1" class="mycolor" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
+    <span class="lead" aria-hidden="true">📊</span>
+    <select size="1" class="mycolor" aria-label="Monitoring" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
       <option value="menu" selected class="group-head">Monitoring</option>
       <option value="/open/webalizer_usage/">WebLog: webalizer</option>
       <option value="/cgi-bin/awstats.pl">WebLog: awstats</option>
@@ -156,8 +204,8 @@
   </div>
 
   <div class="select-container">
-    <span class="lead">🛠️</span>
-    <select size="1" class="mycolor" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
+    <span class="lead" aria-hidden="true">🛠️</span>
+    <select size="1" class="mycolor" aria-label="Work Area" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
       <option value="menu" selected class="group-head">Work Area</option>
       <option value="/close/td/index.cgi">Bulletin Board</option>
       <option value="/open/moniwiki/">MoniWiki</option>
@@ -180,8 +228,8 @@
   </div>
 
   <div class="select-container">
-    <span class="lead">⏸️</span>
-    <select size="1" class="mycolor" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
+    <span class="lead" aria-hidden="true">⏸️</span>
+    <select size="1" class="mycolor" aria-label="Stopped items" onchange="if(this.value !== 'menu' &amp;&amp; this.value !== '') { window.open(this.value, '_blank'); } this.selectedIndex = 0;">
       <option value="menu" selected class="group-head">Stopped items</option>
       <option value="http://leemgs.mooo.com:9999/">Stopped: Overleaf</option>
       <option value="http://leemgs.mooo.com:8000/">Stopped: Tegon (like Jira)</option>
