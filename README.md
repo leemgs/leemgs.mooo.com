@@ -51,7 +51,11 @@ php -S localhost:8000         # PHP 페이지까지 확인할 때
 
 ## 점검
 
+Dev Console의 메뉴·본문 요청이 실패하면 빈 화면 대신 오류 안내를 표시합니다.
+랜딩 페이지는 DNS 응답에서 IPv4 A 레코드만 선택하며 빈 응답도 처리합니다.
+
 ```bash
+node --test tests/pages.test.js  # 외부 네트워크 없이 응답을 모의 검증
 php -l index.php
 ```
 

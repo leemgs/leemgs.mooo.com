@@ -158,7 +158,7 @@
     <script>
         function loadContent(url, target, onDone) {
             const targetDiv = document.getElementById(target);
-            fetch(url)
+            return fetch(url)
                 .then(response => {
                     // Don't inject the server's 404/500 page into the layout.
                     if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
@@ -170,6 +170,10 @@
                 })
                 .catch(error => {
                     console.error('Error loading content:', error);
+                    targetDiv.textContent = target === 'menu'
+                        ? 'Menu unavailable. Please reload to try again.'
+                        : 'Dashboard unavailable. Please reload to try again.';
+                    targetDiv.setAttribute('role', 'status');
                     if (onDone) onDone(error);
                 });
         }
