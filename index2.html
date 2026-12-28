@@ -159,7 +159,11 @@
         function loadContent(url, target, onDone) {
             const targetDiv = document.getElementById(target);
             fetch(url)
-                .then(response => response.text())
+                .then(response => {
+                    // Don't inject the server's 404/500 page into the layout.
+                    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+                    return response.text();
+                })
                 .then(data => {
                     targetDiv.innerHTML = data;
                     if (onDone) onDone();
